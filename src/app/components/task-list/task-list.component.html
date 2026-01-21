@@ -1,0 +1,15 @@
+<mat-card *ngFor="let task of tasks">
+  <mat-checkbox
+    [checked]="task.completed"
+    (change)="toggle(task)">
+    {{ task.title }}
+  </mat-checkbox>
+
+  <button mat-button color="warn" (click)="deleteTask(task.id)">
+    Delete
+  </button>
+</mat-card>
+
+<p *ngIf="tasks.length === 0">
+  No tasks yet. Add one!
+</p>
